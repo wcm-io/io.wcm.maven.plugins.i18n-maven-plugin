@@ -52,7 +52,8 @@ jobs:
           sonar-run-on-java-version: 21
           github-token: ${{ secrets.GITHUB_TOKEN }}
           # Output error details when maven invoker IT fails
-          maven-additional-args: -D"invoker.streamLogsOnFailures=true"
+          maven-additional-args: |
+            -Dinvoker.streamLogsOnFailures=true
 
       # TODO: temporary for pilot - remove after evaluation
       - name: Show origin of artifacts downloaded in this job
